@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar-3 — pre-token protocols ranked by fitted implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Radar-3</h1>
+    <p class="sub">Pre-token protocols ranked by a value model <em>fitted on the protocols whose token already trades</em> — then checked on data it never saw.</p>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="panel" id="validation"></section>
+
+<section class="controls">
+  <input id="q" type="search" placeholder="Search name, slug, category, chain…" aria-label="Search">
+  <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+  <select id="scope" aria-label="Scope">
+    <option value="">Watchlist + early</option>
+    <option value="watch">Watchlist only</option>
+    <option value="early">Early only (below floor)</option>
+  </select>
+  <select id="sort" aria-label="Sort">
+    <option value="rank">Sort: rank</option>
+    <option value="value">Sort: implied value</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="growth">Sort: 7-day growth</option>
+    <option value="multiple">Sort: multiple of TVL</option>
+  </select>
+  <span id="count" class="count"></span>
+</section>
+
+<main>
+  <table id="board">
+    <thead><tr>
+      <th>#</th><th>Protocol</th><th>Category</th><th>TVL</th><th>7d</th>
+      <th>Age</th><th>Implied value</th><th>× TVL</th><th></th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+
+<section class="panel" id="live"></section>
+
+<footer>
+  <p>Implied value is this board's own claim, fitted from the snapshot's live-token rows — never a prediction that a token will launch, and never make.fun's claim. A protocol here <em>records</em> no token in the snapshot; that is not proof it has none.</p>
+</footer>
+
+<div id="drawer" class="drawer" hidden>
+  <button id="close" aria-label="Close detail">×</button>
+  <div id="detail"></div>
+</div>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
